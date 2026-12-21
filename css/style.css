@@ -1,35 +1,42 @@
 /* ===== 1. Variables ===== */
 :root {
---color-bg: #FFFFE0;
---color-text: #000000;
---color-primary:  #5E7E44;
---color-primary-hover: #107C2D;
---color-accent:  #96b47f;
---color-shadow: rgb(0 0 0 / 15%);
---color-error: #A12222;
---font: "Roboto", sans-serif;
---radius: 0.75rem;
---space: 1rem;
+  --color-bg: #FFFFE0;
+  --color-text: #000000;
+  --color-primary: #5E7E44;
+  --color-primary-hover: #107C2D;
+  --color-accent: #96b47f;
+  --color-shadow: rgb(0 0 0 / 15%);
+  --color-error: #A12222;
+  --font: "Roboto", sans-serif;
+  --radius: 0.75rem;
+  --space: 1rem;
 }
+
 /* ===== 2. Base and starting point ===== */
-*, *::before, *::after {
-box-sizing: border-box;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
+
 body {
-margin: 0;
-font-family: var(--font);
-line-height: 1.6;
-color: var(--color-text);
-background: var(--color-bg);
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
 }
+
 img {
-max-width: 100%;
-height: auto;
-display: block;
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
+
 [hidden] {
-display: none !important;
+  display: none !important;
 }
+
 h1 {
   font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
 }
@@ -46,6 +53,7 @@ p {
   font-size: 1rem;
   max-width: 65ch;
 }
+
 a {
   color: var(--color-primary);
 }
@@ -59,15 +67,18 @@ a:focus-visible {
   outline: 0.15rem solid var(--color-primary);
   outline-offset: 0.25rem;
 }
+
 html {
-  scroll-padding-top: 8rem;
+  scroll-padding-top: 16rem;
 }
+
 /* ===== 3. Layout ===== */
 .container {
   max-width: 72rem;
   margin-inline: auto;
   padding-inline: var(--space);
 }
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -79,6 +90,7 @@ html {
   top: 0;
   z-index: 10;
 }
+
 .brand {
   display: flex;
   align-items: center;
@@ -90,6 +102,7 @@ html {
 .brand p {
   margin: 0;
 }
+
 .navigation ul {
   display: flex;
   flex-wrap: wrap;
@@ -98,6 +111,7 @@ html {
   padding: 0;
   margin: 0;
 }
+
 .navigation a {
   color: var(--color-primary);
   text-decoration: none;
@@ -124,6 +138,7 @@ html {
   margin-top: 2rem;
   border-top: 2px solid var(--color-accent);
 }
+
 .footer-contact {
   display: flex;
   flex-direction: column;
@@ -134,19 +149,21 @@ html {
   margin: 0;
 }
 
-.footer-contact > address {
+.footer-contact>address {
   font-style: normal;
 }
 
 .footer-contact svg {
   vertical-align: middle;
 }
+
 .featured-projects,
 .projects {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--space);
 }
+
 .project-category {
   display: grid;
   align-content: start;
@@ -158,21 +175,23 @@ html {
   align-items: start;
 }
 
-.project-category > h2 {
+.project-category>h2 {
   margin: 0;
 }
 
-.featured-projects > h2 {
+.featured-projects>h2 {
   grid-column: 1 / -1;
 }
+
 .project-category:first-child {
   display: contents;
 }
 
-.project-category:first-child > h2,
+.project-category:first-child>h2,
 .featured {
   grid-column: 1 / -1;
 }
+
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -184,6 +203,7 @@ html {
     "skills";
   gap: var(--space);
 }
+
 .my-journey {
   grid-area: journey;
 }
@@ -203,6 +223,7 @@ html {
 .skill-levels {
   grid-area: skills;
 }
+
 /* ===== 4. Components ===== */
 .project-card {
   display: flex;
@@ -215,6 +236,7 @@ html {
   box-shadow: 0 4px 8px var(--color-shadow);
   overflow-wrap: anywhere;
 }
+
 .project-card h3,
 .project-card p,
 .project-card figure {
@@ -233,10 +255,11 @@ html {
   font-style: italic;
 }
 
-.project-card > a,
-.project-card > .technologies + p {
+.project-card>a,
+.project-card>.technologies+p {
   margin-top: auto;
 }
+
 .technologies {
   display: flex;
   flex-wrap: wrap;
@@ -246,13 +269,14 @@ html {
   margin: 0;
 }
 
-.technologies > li {
+.technologies>li {
   background-color: var(--color-accent);
   color: var(--color-text);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius);
   font-size: 0.875rem;
 }
+
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
@@ -269,6 +293,7 @@ html {
   background-color: var(--color-primary-hover);
   border-color: var(--color-primary-hover);
 }
+
 .btn[type="reset"] {
   background-color: var(--color-bg);
   color: var(--color-primary);
@@ -278,6 +303,7 @@ html {
   background-color: var(--color-primary-hover);
   color: var(--color-bg);
 }
+
 .badge {
   display: inline-block;
   background-color: var(--color-accent);
@@ -297,6 +323,7 @@ html {
 .project-card.featured {
   padding-top: 3.5rem;
 }
+
 .video iframe {
   width: 100%;
   height: auto;
@@ -304,6 +331,7 @@ html {
   border: none;
   border-radius: var(--radius);
 }
+
 .timeline ol {
   padding-inline-start: 2rem;
   border-left: 2px solid var(--color-accent);
@@ -322,10 +350,12 @@ html {
   color: var(--color-primary);
   font-weight: 700;
 }
+
 .faq details {
   padding: var(--space);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius);
+  margin-bottom: var(--space);
 }
 
 .faq summary {
@@ -342,17 +372,15 @@ html {
   outline-offset: 0.25rem;
 }
 
-.faq details[open] > summary {
+.faq details[open]>summary {
   color: var(--color-primary);
   font-weight: 700;
 }
+
 .faq hr {
   display: none;
 }
 
-.faq details {
-  margin-bottom: var(--space);
-}
 .skill-levels {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -360,7 +388,7 @@ html {
   gap: var(--space);
 }
 
-.skill-levels > h2 {
+.skill-levels>h2 {
   grid-column: 1 / -1;
 }
 
@@ -372,6 +400,7 @@ html {
   width: 100%;
   height: 1.5rem;
 }
+
 .contact-form {
   max-width: 48rem;
   margin-inline: auto;
@@ -394,6 +423,7 @@ html {
 .contact-form br {
   display: none;
 }
+
 .contact-form label {
   font-weight: 500;
 }
@@ -417,22 +447,25 @@ html {
   min-height: 8rem;
   resize: vertical;
 }
+
 .contact-form input[type="radio"],
 .contact-form input[type="checkbox"] {
   accent-color: var(--color-primary);
   cursor: pointer;
 }
 
-.contact-form input[type="radio"] + label,
-.contact-form input[type="checkbox"] + label {
+.contact-form input[type="radio"]+label,
+.contact-form input[type="checkbox"]+label {
   margin-right: var(--space);
   cursor: pointer;
 }
+
 .required::after {
   content: " *";
   color: var(--color-error);
   font-weight: 700;
 }
+
 .contact-form input:hover,
 .contact-form select:hover,
 .contact-form textarea:hover {
@@ -453,6 +486,7 @@ html {
 .contact-form textarea:user-invalid {
   box-shadow: 0 0 0 2px var(--color-error);
 }
+
 .container table {
   width: 100%;
   border-collapse: collapse;
@@ -470,8 +504,13 @@ html {
   background-color: var(--color-accent);
   color: var(--color-text);
 }
+
 /* ===== 5. Responsive and preferences ===== */
 @media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 9rem;
+  }
+
   .about-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
@@ -480,6 +519,7 @@ html {
       "skills skills";
   }
 }
+
 @media (min-width: 64rem) {
   .about-layout {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -494,16 +534,17 @@ html {
     padding-inline: 1.5rem;
   }
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .btn {
     transition: background-color 200ms ease,
-                color 200ms ease,
-                border-color 200ms ease;
+      color 200ms ease,
+      border-color 200ms ease;
   }
 
   .project-card {
     transition: transform 200ms ease,
-                box-shadow 200ms ease;
+      box-shadow 200ms ease;
   }
 
   .project-card:hover {
@@ -511,6 +552,7 @@ html {
     box-shadow: 0 8px 16px var(--color-shadow);
   }
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
     --color-bg: #121A10;
